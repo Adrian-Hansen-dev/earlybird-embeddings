@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 
-filename = "requirements.json"
+filename = "optimized-requirements.json"
 
 # JSON-Datei einlesen
 with open(filename, "r", encoding="utf-8") as file:
@@ -21,7 +21,7 @@ model = SentenceTransformer("all-MiniLM-L6-v2")
 embeddings = model.encode(requirements)
 
 # Clustering (z. B. K-Means)
-num_clusters = 7
+num_clusters = 8
 kmeans = KMeans(n_clusters=num_clusters, random_state=42)
 clusters = kmeans.fit_predict(embeddings)
 
